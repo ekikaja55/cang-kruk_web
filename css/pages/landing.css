@@ -1,0 +1,235 @@
+.hero-film {
+  position: relative;
+  min-height: 90vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: start;
+  justify-content: start;
+  background: url("../../assets/images/hero.png") no-repeat center center/cover;
+  background-position: center center;
+}
+
+.hero-film::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(var(--bg-color-rgb), 0.3) 0%,
+    rgba(var(--bg-color-rgb), 0.6) 50%,
+    rgba(var(--bg-color-rgb), 0.9) 100%
+  );
+  z-index: 1;
+}
+.hero-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  max-width: 1400px;
+  position: relative;
+  z-index: 2;
+  padding: 0 2rem;
+}
+
+.hero-text {
+  max-width: 550px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  z-index: 2;
+  padding: 1rem 4rem;
+  margin: 0;
+}
+
+.hero-heading {
+  font-size: 64px;
+  font-weight: bold;
+  line-height: 1.1;
+  letter-spacing: 5px;
+  color: var(--text-color);
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  margin: 0;
+  margin-left: -8px;
+}
+
+.hero-title-img {
+  width: 520px;
+  height: auto;
+}
+
+.hero-description {
+  font-size: 19px;
+  color: var(--text-color);
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  line-height: 28px;
+  letter-spacing: 2px;
+  width: 494px;
+  min-height: 244px;
+  border-radius: 8px;
+}
+
+.cta-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 48px;
+  margin-top: -50px;
+  font-weight: 600;
+  text-decoration: none;
+  background-color: transparent;
+  border: solid 1px rgba(var(--hover-color-rgb), 1);
+  border-radius: 8px;
+  font-size: 16px;
+  color: rgba(var(--hover-color-rgb), 1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.cta-button:hover {
+  background-color: rgba(var(--hover-color-rgb), 1);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(var(--accent-color), 0.3);
+  border: none;
+}
+
+.hero-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 400px;
+  width: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(var(--bg-color-rgb), 0.3) 0%,
+    rgba(var(--bg-color-rgb), 0.6) 50%,
+    rgba(var(--bg-color-rgb), 0.9) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 1200px) {
+  .hero-content {
+    width: 95%;
+    padding: 0 20px;
+  }
+
+  .hero-title-img {
+    width: 280px;
+  }
+
+  .hero-heading {
+    font-size: 56px;
+  }
+
+  .hero-description {
+    width: 440px;
+    min-height: 220px;
+    padding: 28px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-film {
+    min-height: 100vh;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    align-items: center;
+  }
+
+  .hero-title-img {
+    width: 260px;
+  }
+
+  .hero-heading {
+    font-size: 48px;
+  }
+
+  .hero-description {
+    width: 100%;
+    max-width: 500px;
+    min-height: auto;
+    font-size: 17px;
+    line-height: 26px;
+    padding: 24px;
+  }
+
+  .cta-button {
+    width: 160px;
+    height: 44px;
+    font-size: 15px;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 2rem !important;
+  }
+  .hero-film {
+    min-height: 90vh;
+  }
+
+  .hero-title-img {
+    width: 220px;
+  }
+
+  .hero-heading {
+    font-size: 40px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+    line-height: 24px;
+    padding: 20px;
+    background: rgba(var(--bg-color-rgb), 0.5);
+    color: var(--text-color);
+  }
+
+  .cta-button {
+    width: 150px;
+    height: 42px;
+    padding: 10px 20px;
+    font-size: 14px;
+    background: var(--accent-color);
+    color: white;
+    margin-top: 0;
+  }
+
+  .hero-content {
+    width: 100%;
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-title-img {
+    width: 180px;
+  }
+
+  .hero-heading {
+    font-size: 36px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+    padding: 18px;
+  }
+}

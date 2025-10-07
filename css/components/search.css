@@ -1,0 +1,279 @@
+.search-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 2rem 2rem 0;
+}
+
+.search-wrapper {
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.search-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: var(--bg-color);
+  border: 2px solid var(--border-color);
+  border-radius: 50px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.search-input-group:focus-within {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px rgba(var(--accent-color-rgb), 0.1);
+}
+
+.search-input {
+  flex: 1;
+  padding: 14px 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  font-size: 16px;
+  font-family: "Inter", Arial, sans-serif;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: rgba(var(--text-color-rgb), 0.5);
+}
+
+.search-btn,
+.reset-btn {
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.search-btn:hover {
+  color: var(--accent-color);
+  transform: scale(1.1);
+}
+
+.reset-btn {
+  color: rgba(var(--text-color-rgb), 0.6);
+}
+
+.reset-btn:hover {
+  color: var(--accent-color);
+  transform: rotate(90deg);
+}
+
+.reset-btn.hidden {
+  display: none;
+}
+
+.search-results {
+  width: 100%;
+  animation: fadeIn 0.4s ease;
+}
+
+.search-results.hidden {
+  display: none;
+}
+
+.search-results-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: var(--text-color);
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.search-results-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-bottom: 2rem;
+  justify-content: space-between;
+}
+
+.search-no-results {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  min-height: 300px;
+}
+
+.search-no-results svg {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 1.5rem;
+  color: rgba(var(--text-color-rgb), 0.3);
+  stroke: currentColor;
+}
+
+.search-no-results h3 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--text-color);
+}
+
+.search-no-results p {
+  font-size: 16px;
+  color: rgba(var(--text-color-rgb), 0.6);
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .search-container {
+    padding: 1.5rem 2rem 0;
+  }
+
+  .search-results-grid {
+    gap: 20px;
+  }
+
+  .search-no-results {
+    padding: 3rem 1.5rem;
+    min-height: 280px;
+  }
+
+  .search-no-results svg {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 1.25rem;
+  }
+
+  .search-no-results h3 {
+    font-size: 22px;
+  }
+
+  .search-no-results p {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-container {
+    padding: 1rem 20px 0;
+  }
+
+  .search-input-group {
+    max-width: 100%;
+  }
+
+  .search-input {
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+
+  .search-btn,
+  .reset-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .search-results-title {
+    font-size: 18px;
+    margin-bottom: 1rem;
+  }
+
+  .search-results-grid {
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .search-no-results {
+    padding: 2.5rem 1rem;
+    min-height: 250px;
+  }
+
+  .search-no-results svg {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1rem;
+  }
+
+  .search-no-results h3 {
+    font-size: 20px;
+    margin-bottom: 0.5rem;
+  }
+
+  .search-no-results p {
+    font-size: 14px;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-container {
+    padding: 1rem 15px 0;
+  }
+
+  .search-input {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .search-btn,
+  .reset-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .search-btn svg,
+  .reset-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .search-results-title {
+    font-size: 16px;
+  }
+
+  .search-results-grid {
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .search-no-results {
+    padding: 2rem 1rem;
+    min-height: 220px;
+  }
+
+  .search-no-results svg {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 1rem;
+  }
+
+  .search-no-results h3 {
+    font-size: 18px;
+  }
+
+  .search-no-results p {
+    font-size: 13px;
+    max-width: 280px;
+  }
+}

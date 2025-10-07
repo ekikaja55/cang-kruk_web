@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cang & Kruk Web Streaming Video</title>
+
+    <link rel="stylesheet" href="css/global.css" />
+
+    <script defer src="js/features/loading.js"></script>
+    <script defer src="js/features/theme.js"></script>
+    <script defer src="js/components/header.js"></script>
+
+    <script defer src="js/features/watchlist.js"></script>
+    <script defer src="js/features/search.js"></script>
+  </head>
+  <body>
+    <div id="loading-overlay">
+      <div class="loading-icons">
+        <img src="assets/icons/loading.svg" alt="icon 1" />
+      </div>
+      <p>Please Wait</p>
+    </div>
+
+    <header>
+      <a href="index.html" class="logo" aria-label="Cang">
+        <img src="assets/images/logo.png" alt="Cang" />
+      </a>
+
+      <div class="wrapper">
+        <nav id="primary-navigation" aria-label="Main Navigation">
+          <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="#">FILMS</a></li>
+            <li><a href="#">SERIES</a></li>
+            <li><a href="#">GENRE</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <section class="account" aria-label="User Account">
+            <img src="assets/icons/profile_pict.svg" alt="User Profile" />
+            <a href="account.html" class="account-link">ACCOUNT</a>
+            <a href="auth.html" class="btn-get-started">GET STARTED</a>
+          </section>
+
+          <button id="theme-toggle" aria-label="Toggle Theme">
+            <img id="theme-icon" src="assets/icons/sun.svg" alt="" />
+          </button>
+        </div>
+
+        <button
+          id="hamburger-btn"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <img id="hamburger-icon" src="assets/icons/hamburger.svg" alt="" />
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-film">
+        <div class="hero-content">
+          <div class="hero-text">
+            <img
+              src="assets/images/logo.png"
+              alt="Cang & Kruk Title"
+              class="hero-title-img"
+            />
+            <h1 class="hero-heading">Cang & Kruk (2019)</h1>
+            <p class="hero-description">
+              “Cang & Kruk” menangkap esensi sederhana dari budaya nongkrong —
+              tempat di mana cerita dimulai tanpa rencana, dan kejujuran muncul
+              tanpa tekanan. Di warung kopi pinggir jalan, taman kampus, atau
+              emperan toko menjelang malam, orang-orang datang dan pergi membawa
+              kisahnya masing-masing.
+            </p>
+            <a href="detail_video.html" class="cta-button">PLAY</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="search-container">
+        <div class="search-wrapper">
+          <div class="search-input-group">
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Cari film atau series..."
+              aria-label="Search films"
+            />
+            <button id="searchBtn" class="search-btn" aria-label="Search">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              id="resetBtn"
+              class="reset-btn hidden"
+              aria-label="Reset search"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M18 6L6 18M6 6L18 18"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="searchResults" class="search-results hidden">
+          <h3 class="search-results-title">RESULT</h3>
+          <div class="search-results-grid" id="searchResultsGrid"></div>
+        </div>
+      </section>
+
+      <section class="container">
+        <h3 class="title">MOST VIEWED FILMS</h3>
+        <div class="film-frame">
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg"
+                alt="Parasite"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Parasite"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Parasite","year":"2019","image":"https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Parasite - 2019</h4>
+          </div>
+
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg"
+                alt="Avengers: Endgame"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Avengers: Endgame"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Deadpool & Wolverine","year":"2024","image":"https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Deadpool & Wolverine - 2024</h4>
+          </div>
+
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
+                alt="Avatar"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Avatar"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Batman : The Dark Knight","year":"2008","image":"https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Batman : The Dark Knight - 2008</h4>
+          </div>
+
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg"
+                alt="Avengers: Infinity War"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Avengers: Infinity War"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Avengers: Endgame","year":"2019","image":"https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Avengers: Endgame - 2019</h4>
+          </div>
+
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg"
+                alt="Spider-Man: No Way Home"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Spider-Man: No Way Home"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Guardian Of The Galaxy Vol. 1","year":"2014","image":"https://image.tmdb.org/t/p/w500/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Guardian Of The Galaxy Vol. 1- 2014</h4>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <h3 class="title">MOST POPULAR FILMS</h3>
+        <div class="film-frame">
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/id/4/4a/Oppenheimer_%28film%29.jpg"
+                alt="Oppenheimer"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Oppenheimer"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Oppenheimer","year":"2023","image":"https://upload.wikimedia.org/wikipedia/id/4/4a/Oppenheimer_%28film%29.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Oppenheimer - 2023</h4>
+          </div>
+
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg"
+                alt="Barbie"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Barbie"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"John Wick Chapter 4","year":"2023","image":"https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">John Wick Chapter 4 - 2023</h4>
+          </div>
+
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://lumiere-a.akamaihd.net/v1/images/id-guardiansofthegalaxy-vol3-payoffposter_6ba5c28b.jpeg?region=0%2C0%2C600%2C900"
+                alt="Guardians of the Galaxy Vol. 3"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Guardians of the Galaxy Vol. 3"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Guardians of the Galaxy Vol. 3","year":"2023","image":"https://lumiere-a.akamaihd.net/v1/images/id-guardiansofthegalaxy-vol3-payoffposter_6ba5c28b.jpeg?region=0%2C0%2C600%2C900"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Guardians of the Galaxy Vol. 3 - 2023</h4>
+          </div>
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg"
+                alt="Avatar: The Way of Water"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Avatar: The Way of Water"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Avatar: The Way of Water","year":"2022","image":"https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Avatar: The Way of Water - 2022</h4>
+          </div>
+
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/en/thumb/8/8e/Dune_%282021_film%29.jpg/250px-Dune_%282021_film%29.jpg"
+                alt="Dune"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Dune"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Dune","year":"2021","image":"https://upload.wikimedia.org/wikipedia/en/thumb/8/8e/Dune_%282021_film%29.jpg/250px-Dune_%282021_film%29.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Dune - 2021</h4>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero-film">
+        <div class="hero-content">
+          <div class="hero-text">
+            <img
+              src="assets/images/logo.png"
+              alt="Cang & Kruk Title"
+              class="hero-title-img"
+            />
+            <h1 class="hero-heading">Cang & Kruk (2019)</h1>
+            <p class="hero-description"></p>
+            <a href="#" class="cta-button">PLAY</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <h3 class="title">MOST VIEWED SERIALS</h3>
+        <div class="film-frame">
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BYWI3ODJlMzktY2U5NC00ZjdlLWE1MGItNWQxZDk3NWNjN2RhXkEyXkFqcGc@._V1_.jpg"
+                alt="The Last of Us"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play The Last of Us"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"The Last of Us","year":"2023","image":"https://m.media-amazon.com/images/M/MV5BYWI3ODJlMzktY2U5NC00ZjdlLWE1MGItNWQxZDk3NWNjN2RhXkEyXkFqcGc@._V1_.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">The Last of Us - 2023</h4>
+          </div>
+
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BMzU5ZGYzNmQtMTdhYy00OGRiLTg0NmQtYjVjNzliZTg1ZGE4XkEyXkFqcGc@._V1_.jpg"
+                alt="Breaking Bad"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Breaking Bad"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Breaking Bad","year":"2008","image":"https://m.media-amazon.com/images/M/MV5BMzU5ZGYzNmQtMTdhYy00OGRiLTg0NmQtYjVjNzliZTg1ZGE4XkEyXkFqcGc@._V1_.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Breaking Bad - 2008</h4>
+          </div>
+
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BMDE1NjNmZjgtZTg0OC00NjkxLWEzYzItMDNkMTc3YjgxZWQyXkEyXkFqcGc@._V1_.jpg"
+                alt="Wednesday"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Wednesday"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Wednesday","year":"2022","image":"https://m.media-amazon.com/images/M/MV5BMDE1NjNmZjgtZTg0OC00NjkxLWEzYzItMDNkMTc3YjgxZWQyXkEyXkFqcGc@._V1_.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Wednesday - 2022</h4>
+          </div>
+
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BMjg2NmM0MTEtYWY2Yy00NmFlLTllNTMtMjVkZjEwMGVlNzdjXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                alt="Stranger Things"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Stranger Things"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Stranger Things","year":"2016","image":"https://m.media-amazon.com/images/M/MV5BMjg2NmM0MTEtYWY2Yy00NmFlLTllNTMtMjVkZjEwMGVlNzdjXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Stranger Things - 2016</h4>
+          </div>
+
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/7WUHnWGx5OO145IRxPDUkQSh4C7.jpg"
+                alt="Game of Thrones"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Game of Thrones"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Game of Thrones","year":"2011","image":"https://image.tmdb.org/t/p/w500/7WUHnWGx5OO145IRxPDUkQSh4C7.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Game of Thrones - 2011</h4>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <h3 class="title">MOST POPULAR SERIALS</h3>
+        <div class="film-frame">
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BMDcxYjg1OTctYmUxZi00ZjhjLWIwNTMtNmI2M2Y4OTU1YWU2XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                alt="Squid Game"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Squid Game"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Squid Game","year":"2021","image":"https://m.media-amazon.com/images/M/MV5BMDcxYjg1OTctYmUxZi00ZjhjLWIwNTMtNmI2M2Y4OTU1YWU2XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Squid Game - 2021</h4>
+          </div>
+
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BZTBiNTc3MzItNDhiMS00MTQ0LWE5ZDgtNWEyOTUxMDQ2Y2MwXkEyXkFqcGc@._V1_.jpg"
+                alt="The Witcher"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play The Witcher"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"The Witcher","year":"2019","image":"https://m.media-amazon.com/images/M/MV5BZTBiNTc3MzItNDhiMS00MTQ0LWE5ZDgtNWEyOTUxMDQ2Y2MwXkEyXkFqcGc@._V1_.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">The Witcher - 2019</h4>
+          </div>
+
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BYmVjODRhNDAtZDU1Ni00ODc3LWIzNjMtODM5MTEwODJmMDExXkEyXkFqcGc@._V1_.jpg"
+                alt="Money Heist"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Money Heist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Money Heist","year":"2017","image":"https://m.media-amazon.com/images/M/MV5BYmVjODRhNDAtZDU1Ni00ODc3LWIzNjMtODM5MTEwODJmMDExXkEyXkFqcGc@._V1_.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Money Heist - 2017</h4>
+          </div>
+
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BNWNmMGU0YjktZDZhYy00Y2E3LTk0ZjEtMmU0Y2YwOGJiODUzXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                alt="The Mandalorian"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play The Mandalorian"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"The Mandalorian","year":"2019","image":"https://m.media-amazon.com/images/M/MV5BNWNmMGU0YjktZDZhYy00Y2E3LTk0ZjEtMmU0Y2YwOGJiODUzXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">The Mandalorian - 2019</h4>
+          </div>
+
+          <div class="film-card">
+            <div class="card-image-wrapper">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BZTQwYWNhMWEtODc2OC00NjdjLWFlMTktM2E0NTNhNGM2MWQ5XkEyXkFqcGc@._V1_.jpg"
+                alt="Peaky Blinders"
+                class="card-image"
+              />
+              <div class="card-overlay">
+                <a
+                  href="detail_video.html"
+                  class="btn-play"
+                  aria-label="Play Peaky Blinders"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                  </svg>
+                </a>
+                <button
+                  class="btn-watchlist"
+                  data-film='{"title":"Peaky Blinders","year":"2013","image":"https://m.media-amazon.com/images/M/MV5BZTQwYWNhMWEtODc2OC00NjdjLWFlMTktM2E0NTNhNGM2MWQ5XkEyXkFqcGc@._V1_.jpg"}'
+                  aria-label="Add to watchlist"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="card-title">Peaky Blinders - 2013</h4>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <h3 class="footer-brand">CRESENTLAB FILM STREAMING</h3>
+        <div class="footer-row">
+          <section class="footer-column">
+            <h3>MOVIES</h3>
+            <ul>
+              <li><a href="#">Action</a></li>
+              <li><a href="#">Comedy</a></li>
+              <li><a href="#">Horror</a></li>
+              <li><a href="#">Fantasy</a></li>
+              <li><a href="#">Psychology</a></li>
+            </ul>
+          </section>
+
+          <section class="footer-column">
+            <h3>SERIALS</h3>
+            <ul>
+              <li><a href="#">Action</a></li>
+              <li><a href="#">Comedy</a></li>
+              <li><a href="#">Horror</a></li>
+              <li><a href="#">Fantasy</a></li>
+              <li><a href="#">Psychology</a></li>
+            </ul>
+          </section>
+
+          <section class="footer-column">
+            <h3>SUPPORTS</h3>
+            <ul>
+              <li><a href="#">General Info</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Help Center</a></li>
+            </ul>
+          </section>
+
+          <section class="footer-column footer-contact">
+            <h3>CONTACT</h3>
+            <p>
+              <a href="mailto:cresentlabsub@gmail.com"
+                >cresentlabsub@gmail.com</a
+              >
+            </p>
+            <p>
+              <a href="tel:081123456789">Tel: 081123456789</a>
+            </p>
+          </section>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

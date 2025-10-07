@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cang & Kruk Get Started Page</title>
+
+    <link rel="stylesheet" href="css/global.css" />
+
+    <script defer src="js/features/loading.js"></script>
+    <script defer src="js/features/theme.js"></script>
+    <script defer src="js/components/header.js"></script>
+
+    <script defer src="js/features/auth.js"></script>
+  </head>
+  <body>
+    <div id="loading-overlay">
+      <div class="loading-icons">
+        <img src="assets/icons/loading.svg" alt="icon 1" />
+      </div>
+      <p>Please Wait</p>
+    </div>
+
+    <header>
+      <a href="index.html" class="logo" aria-label="Cang">
+        <img src="assets/images/logo.png" alt="Cang" />
+      </a>
+
+      <div class="wrapper">
+        <nav id="primary-navigation" aria-label="Main Navigation">
+          <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="#">FILMS</a></li>
+            <li><a href="#">SERIES</a></li>
+            <li><a href="#">GENRE</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <section class="account" aria-label="User Account">
+            <img src="assets/icons/profile_pict.svg" alt="User Profile" />
+            <a href="account.html" class="account-link">ACCOUNT</a>
+            <a href="auth.html" class="btn-get-started">GET STARTED</a>
+          </section>
+
+          <button id="theme-toggle" aria-label="Toggle Theme">
+            <img id="theme-icon" src="assets/icons/sun.svg" alt="" />
+          </button>
+        </div>
+
+        <button
+          id="hamburger-btn"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <img id="hamburger-icon" src="assets/icons/hamburger.svg" alt="" />
+        </button>
+      </div>
+    </header>
+
+    <main class="auth-container">
+      <div class="auth-box">
+        <div class="auth-header">
+          <h1>Selamat Datang di Cang & Kruk</h1>
+          <p>Platform streaming film dan serial terbaik</p>
+        </div>
+
+        <div class="auth-toggle">
+          <button id="signin-btn" class="active">MASUK</button>
+          <button id="signup-btn">DAFTAR</button>
+        </div>
+
+        <div class="auth-forms-container">
+          <div class="auth-form-panel">
+            <form id="signin-form" class="auth-form">
+              <h2>Selamat Datang Kembali</h2>
+              <p>Masuk untuk melanjutkan ke akun Anda</p>
+
+              <div class="form-group">
+                <label for="signin-email">Alamat Email</label>
+                <input
+                  type="email"
+                  id="signin-email"
+                  placeholder="email.anda@example.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="signin-password">Kata Sandi</label>
+                <input
+                  type="password"
+                  id="signin-password"
+                  placeholder="Masukkan kata sandi Anda"
+                  required
+                />
+              </div>
+
+              <div class="form-checkbox">
+                <input type="checkbox" id="remember-me" />
+                <label for="remember-me">Ingat saya</label>
+              </div>
+
+              <button type="submit" class="auth-submit-btn">Masuk</button>
+
+              <div class="forgot-password">
+                <a href="#">Lupa kata sandi?</a>
+              </div>
+
+              <div class="auth-divider">
+                <span>ATAU</span>
+              </div>
+
+              <div class="social-login">
+                <button
+                  type="button"
+                  class="social-btn"
+                  onclick="handleSocialLogin('Google')"
+                >
+                  Google
+                </button>
+                <button
+                  type="button"
+                  class="social-btn"
+                  onclick="handleSocialLogin('Facebook')"
+                >
+                  Facebook
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="auth-form-panel">
+            <form id="signup-form" class="auth-form">
+              <h2>Buat Akun Baru</h2>
+              <p>Daftar untuk mulai menggunakan layanan kami</p>
+
+              <div class="form-group">
+                <label for="signup-username">Nama Pengguna</label>
+                <input
+                  type="text"
+                  id="signup-username"
+                  placeholder="Pilih nama pengguna"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="signup-email">Alamat Email</label>
+                <input
+                  type="email"
+                  id="signup-email"
+                  placeholder="email.anda@example.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="signup-password">Kata Sandi</label>
+                <input
+                  type="password"
+                  id="signup-password"
+                  placeholder="Buat kata sandi"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="signup-confirm-password"
+                  >Konfirmasi Kata Sandi</label
+                >
+                <input
+                  type="password"
+                  id="signup-confirm-password"
+                  placeholder="Konfirmasi kata sandi Anda"
+                  required
+                />
+              </div>
+
+              <div class="form-checkbox">
+                <input type="checkbox" id="accept-terms" required />
+                <label for="accept-terms">
+                  Saya menyetujui <a href="#">Syarat & Ketentuan</a>
+                </label>
+              </div>
+
+              <button type="submit" class="auth-submit-btn">Daftar</button>
+
+              <div class="auth-divider">
+                <span>ATAU</span>
+              </div>
+
+              <div class="social-login">
+                192
+                <button type="submit" class="auth-submit-btn">Sign Up</button>
+                <button
+                  type="button"
+                  class="social-btn"
+                  onclick="handleSocialLogin('Google')"
+                >
+                  Google
+                </button>
+                <button
+                  type="button"
+                  class="social-btn"
+                  onclick="handleSocialLogin('Facebook')"
+                >
+                  Facebook
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <h3 class="footer-brand">CRESENTLAB FILM STREAMING</h3>
+
+        <div class="footer-row" aria-label="Footer Navigation">
+          <section class="footer-column">
+            <h3>MOVIES</h3>
+            <ul>
+              <li><a href="#">Action</a></li>
+              <li><a href="#">Comedy</a></li>
+              <li><a href="#">Horror</a></li>
+              <li><a href="#">Fantasy</a></li>
+              <li><a href="#">Psychology</a></li>
+            </ul>
+          </section>
+
+          <section class="footer-column">
+            <h3>SERIALS</h3>
+            <ul>
+              <li><a href="#">Action</a></li>
+              <li><a href="#">Comedy</a></li>
+              <li><a href="#">Horror</a></li>
+              <li><a href="#">Fantasy</a></li>
+              <li><a href="#">Psychology</a></li>
+            </ul>
+          </section>
+
+          <section class="footer-column">
+            <h3>SUPPORTS</h3>
+            <ul>
+              <li><a href="#">General Info</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Help Center</a></li>
+            </ul>
+          </section>
+
+          <section class="footer-column footer-contact">
+            <h3>CONTACT</h3>
+            <p>
+              <a href="mailto:cresentlabsub@gmail.com"
+                >cresentlabsub@gmail.com</a
+              >
+            </p>
+            <p>
+              <a href="tel:081123456789">Tel: 081123456789</a>
+            </p>
+          </section>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cang & Kruk Account Page</title>
+
+    <link rel="stylesheet" href="css/global.css" />
+
+    <script defer src="js/features/loading.js"></script>
+    <script defer src="js/features/theme.js"></script>
+    <script defer src="js/components/header.js"></script>
+
+    <script defer src="js/features/account.js"></script>
+    <script defer src="js/features/watchlist.js"></script>
+  </head>
+  <body>
+    <div id="loading-overlay">
+      <div class="loading-icons">
+        <img src="assets/icons/loading.svg" alt="icon 1" />
+      </div>
+      <p>Please Wait</p>
+    </div>
+
+    <header>
+      <a href="index.html" class="logo" aria-label="Cang">
+        <img src="assets/images/logo.png" alt="Cang" />
+      </a>
+
+      <div class="wrapper">
+        <nav id="primary-navigation" aria-label="Main Navigation">
+          <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="#">FILMS</a></li>
+            <li><a href="#">SERIES</a></li>
+            <li><a href="#">GENRE</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <section class="account" aria-label="User Account">
+            <img src="assets/icons/profile_pict.svg" alt="User Profile" />
+            <a href="account.html" class="account-link">ACCOUNT</a>
+            <a href="auth.html" class="btn-get-started">GET STARTED</a>
+          </section>
+
+          <button id="theme-toggle" aria-label="Toggle Theme">
+            <img id="theme-icon" src="assets/icons/sun.svg" alt="" />
+          </button>
+        </div>
+
+        <button
+          id="hamburger-btn"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <img id="hamburger-icon" src="assets/icons/hamburger.svg" alt="" />
+        </button>
+      </div>
+    </header>
+
+    <div class="menu-overlay"></div>
+
+    <main>
+      <section class="container account-container">
+        <h2 class="page-title">My Account</h2>
+
+        <div class="profile-section">
+          <div class="profile-card">
+            <img
+              src="assets/icons/profile_pict.svg"
+              alt="Profile Picture"
+              class="profile-avatar"
+            />
+            <div class="profile-info">
+              <h3 class="profile-name">Brenda Violint</h3>
+              <p class="profile-username">@cho.lazey</p>
+              <p class="profile-email">cho.lazey@gmail.com</p>
+              <button class="btn-logout" id="btnLogout">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                Logout
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <section class="history-section">
+          <h3 class="section-title">Watch History</h3>
+          <div class="empty-state">
+            <svg
+              width="64"
+              height="64"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <p>Belum ada riwayat tontonan</p>
+            <span class="empty-subtitle"
+              >Video yang kamu tonton akan muncul di sini</span
+            >
+          </div>
+        </section>
+
+        <section class="watchlist-section">
+          <div class="section-header">
+            <h3 class="section-title">My Watchlist</h3>
+            <button class="btn-clear-all" id="btnClearAll">Clear All</button>
+          </div>
+          <div class="watchlist-grid" id="watchlistGrid"></div>
+          <div class="empty-state" id="emptyWatchlist" style="display: none">
+            <svg
+              width="64"
+              height="64"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <p>Watchlist kamu masih kosong</p>
+            <span class="empty-subtitle"
+              >Tambahkan film atau series yang ingin kamu tonton nanti</span
+            >
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <h3 class="footer-brand">CRESENTLAB FILM STREAMING</h3>
+        <div class="footer-row">
+          <section class="footer-column">
+            <h3>MOVIES</h3>
+            <ul>
+              <li><a href="#">Action</a></li>
+              <li><a href="#">Comedy</a></li>
+              <li><a href="#">Horror</a></li>
+              <li><a href="#">Fantasy</a></li>
+              <li><a href="#">Psychology</a></li>
+            </ul>
+          </section>
+
+          <section class="footer-column">
+            <h3>SERIALS</h3>
+            <ul>
+              <li><a href="#">Action</a></li>
+              <li><a href="#">Comedy</a></li>
+              <li><a href="#">Horror</a></li>
+              <li><a href="#">Fantasy</a></li>
+              <li><a href="#">Psychology</a></li>
+            </ul>
+          </section>
+
+          <section class="footer-column">
+            <h3>SUPPORTS</h3>
+            <ul>
+              <li><a href="#">General Info</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Help Center</a></li>
+            </ul>
+          </section>
+
+          <section class="footer-column footer-contact">
+            <h3>CONTACT</h3>
+            <p>
+              <a href="mailto:cresentlabsub@gmail.com"
+                >cresentlabsub@gmail.com</a
+              >
+            </p>
+            <p>
+              <a href="tel:081123456789">Tel: 081123456789</a>
+            </p>
+          </section>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
